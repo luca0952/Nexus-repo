@@ -1,0 +1,917 @@
+:root {
+    --color-principal: #2B7C8C;  
+    --color-secundario: #4CAAB8;
+    --color-fondo: #12181F;     
+    --color-card: #1A232E;      
+    --color-texto: #FFFFFF;
+    --color-subtexto: #94A3B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Desplazamiento suave al navegar */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar superior */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(18, 24, 31, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: var(--color-secundario);
+    text-decoration: none;
+}
+
+.brand-logo img {
+    height: 40px;
+    width: auto;
+}
+
+nav a {
+    color: var(--color-subtexto);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-texto);
+}
+
+/* Sección 1: Hero Principal con Imagen de Fondo */
+.hero-section {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding: 4rem 8%;
+    background: linear-gradient(
+                    rgba(18, 24, 31, 0.7), 
+                    rgba(18, 24, 31, 0.9)
+                ), 
+                url('../estilos/fondo.png') no-repeat center center / cover;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(43, 124, 140, 0.2);
+    color: var(--color-secundario);
+    border: 1px solid rgba(43, 124, 140, 0.4);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+}
+
+.pill-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-secundario);
+    border-radius: 50%;
+}
+
+.main-title {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 3px;
+    color: var(--color-secundario);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.main-slogan {
+    font-size: 1.25rem;
+    color: var(--color-texto);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.main-description {
+    font-size: 1.05rem;
+    color: var(--color-subtexto);
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+}
+
+/* Botones */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.btn-primary {
+    background-color: var(--color-principal);
+    color: var(--color-texto);
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secundario);
+    transform: translateY(-2px);
+}
+
+.btn-link {
+    color: var(--color-subtexto);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.btn-link:hover {
+    color: var(--color-texto);
+}
+
+/* Contenedor general para secciones */
+.section-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 5rem 8%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-header {
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: var(--color-secundario);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: var(--color-subtexto);
+    font-size: 1rem;
+}
+
+/* Sección 3: Estadísticas (Adaptada a 3 columnas horizontales) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Fuerza 3 columnas horizontales */
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.stat-card {
+    background-color: var(--color-card);
+    padding: 1.8rem 1.4rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(76, 170, 184, 0.3);
+}
+
+.stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--color-secundario);
+    margin-bottom: 0.5rem;
+}
+
+.stat-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    font-size: 0.85rem;
+    color: var(--color-subtexto);
+    line-height: 1.5;
+}
+
+/* Sección 4: Nosotros */
+.nosotros-content {
+    background-color: var(--color-card);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.nosotros-text p {
+    color: var(--color-subtexto);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+}
+
+.nosotros-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    justify-content: center;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.feature-icon {
+    background-color: rgba(43, 124, 140, 0.2);
+    color: var(--color-secundario);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.feature-item div h5 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.feature-item div p {
+    font-size: 0.85rem;
+    color: var(--color-subtexto);
+    margin: 0;
+}
+
+/* Sección 5: Motivo */
+.motivo-card {
+    background-color: var(--color-card);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 5px solid var(--color-secundario);
+}
+
+.motivo-content h3 {
+    font-size: 1.4rem;
+    color: var(--color-texto);
+    margin-bottom: 1rem;
+}
+
+.motivo-content p {
+    color: var(--color-subtexto);
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.motivo-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 900px) {
+    .pasos-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .nosotros-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--color-subtexto);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+/* ===================================================
+   FORMULARIO ESTILO META / FACEBOOK (CON COLORES NEXUS)
+   =================================================== */
+
+.meta-form-card {
+    background-color: var(--color-card);
+    width: 100%;
+    max-width: 580px;
+    margin: 2rem auto;
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.meta-form-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-texto);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.5px;
+}
+
+.meta-form-subtitle {
+    color: var(--color-subtexto);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 2.2rem;
+}
+
+.meta-form-group {
+    margin-bottom: 1.6rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Campos con bordes suaves estilo Facebook */
+.meta-form-group input[type="text"],
+.meta-form-group input[type="number"],
+.meta-form-group input[type="tel"],
+.meta-form-group input[type="date"],
+.meta-form-group select {
+    width: 100%;
+    background-color: var(--color-fondo);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-texto);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.meta-form-group input:focus,
+.meta-form-group select:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(76, 170, 184, 0.15);
+}
+
+.meta-form-group input::placeholder {
+    color: #64748B;
+}
+
+/* Filas horizontales (Nombre/Apellido y Edad/Género) */
+.meta-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Personalización del input file */
+.file-input {
+    padding: 10px 14px !important;
+    color: var(--color-subtexto) !important;
+    cursor: pointer;
+}
+
+/* Acciones y Botón Azul/Turquesa Ancho estilo Meta */
+.meta-actions {
+    margin-top: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.meta-btn-submit {
+    width: 100%;
+    background-color: var(--color-principal);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.meta-btn-submit:hover {
+    background-color: var(--color-secundario);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 170, 184, 0.3);
+}
+
+.meta-btn-cancel {
+    color: var(--color-subtexto);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.meta-btn-cancel:hover {
+    color: #ef4444;
+}
+
+@media (max-width: 600px) {
+    .meta-row-2 {
+        grid-template-columns: 1fr;
+    }
+}
+/* Modal de Confirmación Exitable */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(18, 24, 31, 0.85);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-card {
+    background-color: var(--color-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    animation: popup 0.3s ease-out forwards;
+}
+
+@keyframes popup {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.checkmark-circle {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(34, 197, 94, 0.15);
+    border: 2px solid #22c55e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+}
+
+.checkmark {
+    color: #22c55e;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.modal-card h3 {
+    font-size: 1.6rem;
+    color: var(--color-texto);
+    margin-bottom: 0.6rem;
+}
+
+.modal-card p {
+    color: var(--color-subtexto);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.redirect-text {
+    margin-top: 1.2rem;
+    font-size: 0.85rem !important;
+    color: var(--color-secundario) !important;
+    opacity: 0.8;
+}
+/* ===================================================
+   DISEÑO BASE DE LA REFERENCIA (PALETA DE COLORES NEXUS)
+   =================================================== */
+
+.nexus-listado-body {
+    background-color: #12181f;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Banner Superior */
+.banner-nexus-ref {
+    background-color: #6C9EA4;
+    padding: 1.5rem 5% 3.5rem 5%;
+    position: relative;
+}
+
+.banner-search-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.search-box-ref {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 280px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.search-box-ref input {
+    border: none;
+    outline: none;
+    font-size: 0.85rem;
+    width: 100%;
+    color: #333;
+}
+
+.user-icon, .search-icon-right {
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+.banner-text-block {
+    margin-top: 1rem;
+}
+
+.title-bold {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #0b1517;
+    margin: 0;
+    line-height: 1;
+}
+
+.title-faded {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: #4a757b;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* Sección Inferior de Registros */
+.content-nexus-ref {
+    background-color: #BED8DC;
+    padding: 2.5rem 5% 4rem 5%;
+    min-height: 50vh;
+}
+
+.order-container-ref {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    color: #1d3336;
+}
+
+.order-container-ref select {
+    background-color: #ffffff;
+    border: 1px solid #9bbec3;
+    padding: 6px 14px;
+    border-radius: 12px;
+    color: #1d3336;
+    outline: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tarjetas Estilo Referencia (Simulando los bloques de WhatsApp/IG/FB) */
+.cards-grid-ref {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card-box-ref {
+    background-color: #79A7AD;
+    border-radius: 18px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-box-ref:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card-head-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0b1517;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.card-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-details {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.card-details p {
+    margin: 0.3rem 0;
+    font-size: 0.88rem;
+    color: #122427;
+}
+
+.card-details p strong {
+    color: #050a0b;
+}
+
+.no-data-ref {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #2b494d;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+/* ===================================================
+   SECCIÓN "QUÉ ES NEXUS" (ESTILO REFERENCIA MINIMALISTA)
+   =================================================== */
+.que-es-section {
+    padding: 5.5rem 5%;
+    background-color: rgba(18, 24, 31, 0.92) !important;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.que-es-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.que-es-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.5px;
+}
+
+.que-es-subtitle {
+    font-size: 1.15rem;
+    color: var(--color-subtexto);
+    max-width: 650px;
+    line-height: 1.6;
+    margin: 0 0 3.5rem 0;
+}
+
+.que-es-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.que-es-line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primario); /* #6B9DA3 */
+    margin-bottom: 1.25rem;
+}
+
+.que-es-col h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.85rem 0;
+}
+
+.que-es-col p {
+    font-size: 0.98rem;
+    color: var(--color-subtexto);
+    line-height: 1.65;
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .que-es-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* Campo de ubicación y botón del mapa */
+.input-map-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-map-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-open-map {
+    background: #287f8d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.btn-open-map:hover {
+    background: #35a2b2;
+    transform: translateY(-2px);
+}
+
+/* Ventana del mapa */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-map-card {
+    background: #1b2531;
+    color: white;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 16px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.close-map-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+}
+
+.map-instructions {
+    color: #b8c5d3;
+    margin: 15px 0;
+}
+
+/* IMPORTANTE: altura obligatoria para Leaflet */
+#map {
+    width: 100%;
+    height: 400px;
+    min-height: 300px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.selected-address-preview {
+    background: #111820;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.modal-map-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+.btn-confirm-map,
+.btn-cancel-map {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-confirm-map {
+    background: #287f8d;
+    color: white;
+}
+
+.btn-cancel-map {
+    background: #374151;
+    color: white;
+}
+
+.btn-confirm-map:hover {
+    background: #35a2b2;
+}
+
+@media (max-width: 600px) {
+    .input-map-group {
+        flex-wrap: wrap;
+    }
+
+    .input-map-group input {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    #map {
+        height: 320px;
+    }
+
+    .modal-map-card {
+        padding: 15px;
+    }
+}
+html {
+    scroll-behavior: smooth;
+}
